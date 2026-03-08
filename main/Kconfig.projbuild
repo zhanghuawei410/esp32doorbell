@@ -1,0 +1,17 @@
+# 定义配置菜单：MQTT/消息代理配置（可根据实际用途修改菜单名称）
+menu "Broker Connection Configuration"
+    # 配置项说明：Broker 服务的URL地址（字符串类型）
+    # prompt：配置项显示名称 + 配置类型（string 表示字符串）
+    # config：配置项名称（必须为 CONFIG_BROKER_URL，全局唯一）
+    # help：帮助说明，解释配置项用途，建议保留便于其他开发者理解
+    config BROKER_URL
+        string "Broker URL address"
+        default ""  # 默认值：空字符串（可根据需求修改为默认URL，如 "tcp://127.0.0.1:1883"）
+        help
+          The URL address of the message broker (e.g., MQTT broker, Kafka broker).
+          Format example: tcp://mqtt.example.com:1883, http://kafka.example.com:9092
+    config WS_URL
+        string "websocket url"
+        default ""
+
+endmenu  # 结束菜单定义，与 menu 配对使用
